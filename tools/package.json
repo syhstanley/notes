@@ -1,0 +1,8 @@
+{
+  "name": "notes-tools",
+  "private": true,
+  "description": "Diagram rendering for the notes site",
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

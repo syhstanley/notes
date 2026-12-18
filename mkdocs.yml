@@ -1,0 +1,42 @@
+site_name: 筆記
+repo_url: https://github.com/syhstanley/notes
+edit_uri: edit/main/docs/
+docs_dir: docs
+# Diagram sources live next to their PNGs but are not published.
+exclude_docs: |
+  *.src.html
+
+nav:
+  - 首頁: index.md
+  - C/C++:
+      - Build:
+          - Compilation 流程: c-cpp/build/compilation-process.md
+
+theme:
+  name: material
+  language: zh-TW
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle: {icon: material/weather-night, name: 深色模式}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle: {icon: material/weather-sunny, name: 淺色模式}
+
+markdown_extensions:
+  - tables
+  - admonition
+  - toc: {permalink: true}
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_css:
+  - stylesheets/extra.css

@@ -1,0 +1,14 @@
+/* Example toggle：不要顏色 highlight，改成素色 */
+.md-typeset details.example {
+  border-color: var(--md-default-fg-color--lightest);
+  box-shadow: none;
+}
+.md-typeset details.example > summary {
+  background-color: transparent;
+}
+.md-typeset details.example > summary::before {
+  background-color: var(--md-default-fg-color--light);
+}
+.md-typeset details.example > summary::after {
+  color: var(--md-default-fg-color--light);
+}

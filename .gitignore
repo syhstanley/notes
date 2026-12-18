@@ -1,0 +1,5 @@
+.venv/
+site/
+.obsidian/
+.cache/
+node_modules/
