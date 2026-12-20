@@ -20,7 +20,7 @@ notes.service（systemd --user）
 
 | 元件 | 位置 |
 |---|---|
-| 網站設定、側邊欄 | `mkdocs.yml`（`nav` 要手動加） |
+| 網站設定、側邊欄 | `mkdocs.yml`（`nav` 要手動加；含 Mermaid custom fence） |
 | 筆記 | `docs/**/*.md` |
 | 自訂樣式 | `docs/stylesheets/extra.css`（Example 收合區塊改素色） |
 | Python 套件 | `requirements.txt`，裝在 `.venv/`（不進 git） |
@@ -98,18 +98,45 @@ Stanley 對格式很在意，以下規則都是他明確要求過的。新筆記
 
 ### 頁面結構
 
-1. `# 標題`：短，專有名詞用英文，例如 `# Compilation 流程`。
-2. 緊接著放 **Dictionary**：收合區塊，English → 中文對照表，列出這頁用到的所有專有名詞。
+1. `# 標題`：短，專有名詞用英文，例如 `# Compilation 流程`、`# Cert`。
+2. **TL;DR**：不收合，一句話講完這頁在幹嘛。
+3. **Dictionary**：收合區塊，English → 中文對照表，列出這頁用到的所有專有名詞。
+4. 然後才是 recap、圖和內文。
+
+```markdown
+!!! abstract "TL;DR"
+
+    Make 照 Makefile 裡的 rule 建出檔案，只重建有變動的部分。
+
+??? info "Dictionary"
+
+    | English | 中文 |
+    |---|---|
+    | preprocess / preprocessor | 前處理 / 前處理器 |
+```
+
+TL;DR 的形式**每篇自己決定**，兩種都可以：
+
+- **一句 + 重點直接放進 TL;DR**（`network/tls/cert.md`）：重點少、想一眼看完時用。
+- **一句 + 收合的 Summary**（`c-cpp/build/makefile.md`）：重點多時，Summary 放在 Dictionary 後面：
 
     ```markdown
-    ??? info "Dictionary"
+    ??? abstract "Summary"
 
-        | English | 中文 |
-        |---|---|
-        | preprocess / preprocessor | 前處理 / 前處理器 |
+        - **Rule**：`target: prerequisite`，下一行 **TAB** + recipe。
     ```
 
-3. 然後才是圖和內文。
+其他開頭元件，視那篇需要才加：
+
+- **Banner**：沒有標題的提示框，例如 Makefile 那篇的「看完一週後可能就忘了，忘了再回來看。」不是每篇都要。
+
+    ```markdown
+    !!! note ""
+
+        看完一週後可能就忘了，忘了再回來看。
+    ```
+
+- **Recap**：讀這篇需要的前置知識（例如 Cert 的 Digital Signature），用收合的 `??? note "<主題> Recap"` 放在內文之前，只講 input / output 和驗過代表什麼。
 
 ### 用字
 
@@ -157,13 +184,31 @@ Stanley 對格式很在意，以下規則都是他明確要求過的。新筆記
     ````
 
 - 程式碼範例要短，只留重點（例如 `.s` 只留 3 行），不要附比較表或解說註解。
-- 範例輸出要真的跑出來，不要憑記憶寫。例如 `.s` 用 `clang --target=<triple> -O2 -S -o - foo.c` 產生。
+- 範例輸出要真的跑出來，不要憑記憶寫。例如 `.s` 用 `clang --target=<triple> -O2 -S -o - foo.c` 產生，TLS 用 `openssl s_client` / `openssl verify` 對真實網站跑。節錄的輸出要標 `# 節錄`。
 - `example` 類收合區塊在 `extra.css` 裡改成素色（沒有紫色外框和底色），不要拿掉這段 CSS。
 
 ### 圖
 
-- 圖的原始檔是 `images/<name>.src.html`（HTML 裡一個 `<svg>`）。**只改淺色版**，然後跑 `tools/diagram.sh <path>`，深色版會自動產生。
-- 圖上的字也照「用字」規則：專有名詞英文，句子中文。
+兩種畫法，依圖的複雜度選：
+
+| 用哪個 | 什麼時候 |
+|---|---|
+| Mermaid | 流程圖、箭頭關係，幾個方塊就講得完（例如 trust chain、數位簽章） |
+| HTML/SVG → PNG | 需要精細排版的大圖（例如 compilation pipeline） |
+
+圖上的字都照「用字」規則：專有名詞英文，句子中文。
+
+**Mermaid**
+
+- 直接寫在 Markdown 的 ` ```mermaid ` code block，`mkdocs.yml` 已經設好 custom fence，深色模式自動跟著換色。
+- **字要少**：方塊裡只寫一件事（名稱或動作，例如「驗 Server cert 的 signature」），箭頭上寫傳過去的東西（例如「Root CA public key」）。不要在方塊裡塞三行說明，細節寫在圖下面的文字。
+- 要換行用 `<br/>`，含括號或特殊字元的 label 用雙引號包起來。
+- 4 個以上方塊的橫向圖字會變小；太寬就改 `flowchart TB`。
+- 放在收合區塊裡也能正常 render，但要打開截圖確認。
+
+**HTML/SVG → PNG**
+
+- 原始檔是 `images/<name>.src.html`（HTML 裡一個 `<svg>`）。**只改淺色版**，然後跑 `tools/diagram.sh <path>`，深色版會自動產生。
 - Markdown 裡兩張都要放：
 
     ```markdown
@@ -172,6 +217,11 @@ Stanley 對格式很在意，以下規則都是他明確要求過的。新筆記
     ```
 
 - 原始檔用了新顏色時，`make-dark.py` 會列出沒有對應的顏色，要補進 `COLORS`。
+
+### 其他格式坑
+
+- 有序清單（`1.`）後面緊接 bullet（`-`）時，Python-Markdown 會把兩個併成同一個清單。中間插一行 `<!-- -->` 隔開。
+- Code block 裡的 TAB 會被轉成空格。Makefile 範例從網頁複製出來不能直接跑，目前沒處理。
 
 ## 4. 改完要檢查
 

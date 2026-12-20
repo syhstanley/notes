@@ -6,7 +6,8 @@
 
 ## 目前有的筆記
 
-- C/C++ → Build → [Compilation 流程](docs/c-cpp/build/compilation-process.md)
+- C/C++ → Build → [Compilation 流程](docs/c-cpp/build/compilation-process.md)、[Makefile](docs/c-cpp/build/makefile.md)
+- Network → TLS → [Cert](docs/network/tls/cert.md)
 
 ## 結構
 
@@ -25,12 +26,15 @@ notes/
 └── docs/
     ├── index.md           ← 首頁
     ├── stylesheets/extra.css
-    └── c-cpp/build/
-        ├── compilation-process.md
-        └── images/
-            ├── compile-pipeline.src.html  ← 圖的原始檔（只改這個）
-            ├── compile-pipeline.png       ← 淺色版
-            └── compile-pipeline-dark.png  ← 深色版
+    ├── c-cpp/build/
+    │   ├── compilation-process.md
+    │   ├── makefile.md
+    │   └── images/
+    │       ├── compile-pipeline.src.html  ← 圖的原始檔（只改這個）
+    │       ├── compile-pipeline.png       ← 淺色版
+    │       └── compile-pipeline-dark.png  ← 深色版
+    └── network/tls/
+        └── cert.md                ← 圖用 Mermaid，直接寫在 Markdown 裡
 ```
 
 ## 本機跑起來
@@ -57,7 +61,16 @@ uv pip install --python .venv/bin/python -r requirements.txt
 
 ## 畫圖
 
-圖用 HTML + SVG 寫，再轉成 PNG。每張圖有淺色、深色兩版，網站會跟著深淺色模式自動切換。
+簡單的流程圖直接在 Markdown 寫 [Mermaid](https://mermaid.js.org/)，不用額外工具，深色模式自動換色：
+
+````markdown
+```mermaid
+flowchart LR
+    A[Root CA cert] -- "Root CA public key" --> B[驗 Intermediate CA cert 的 signature]
+```
+````
+
+需要精細排版的大圖用 HTML + SVG 寫，再轉成 PNG。每張圖有淺色、深色兩版，網站會跟著深淺色模式自動切換。
 
 第一次先裝 Playwright：
 
