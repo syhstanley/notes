@@ -1,5 +1,9 @@
 # Makefile
 
+!!! abstract "TL;DR"
+
+    Make 照 Makefile 裡的 rule 建出檔案，只重建有變動的部分。
+
 ??? info "Dictionary"
 
     | English | 中文 |
@@ -27,7 +31,21 @@
     | dry run | 只印不跑 |
     | object file | 目的檔 |
 
-Make 照 Makefile 裡的 rule 建出檔案，只重建有變動的部分。
+??? abstract "Summary"
+
+    - **核心**：Make 把 target 當檔名，檔案不存在或 prerequisite 比它新才跑 recipe。
+    - **Rule**：`target: prerequisite`，下一行 **TAB** + recipe；第一個 target 是 `make` 預設建的。
+    - **Variable**：一般用 `:=`；`make VAR=value` 可以蓋掉。
+    - **Automatic variable**：`$@` target、`$<` 第一個 prerequisite、`$^` 全部 prerequisite。
+    - **Pattern rule**：`%.o: %.cpp`，一條 rule 套所有檔案。
+    - **.PHONY**：`clean`、`all` 這種不是檔案的 target 要宣告，不然同名檔案存在就不跑。
+    - **Header**：加 `-MMD -MP` 和 `-include $(DEPS)`，改 header 才會重編。
+    - **Recipe**：每行是獨立的 shell；shell 變數寫 `$$`。
+    - 要寫新的 Makefile，直接抄 [Template](#template)。
+
+!!! note ""
+
+    看完一週後可能就忘了，忘了再回來看。
 
 ## Make vs Script
 
