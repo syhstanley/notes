@@ -22,7 +22,8 @@ notes.service（systemd --user）
 |---|---|
 | 網站設定、側邊欄 | `mkdocs.yml`（`nav` 要手動加；含 Mermaid custom fence） |
 | 筆記 | `docs/**/*.md` |
-| 自訂樣式 | `docs/stylesheets/extra.css`（Example 收合區塊改素色） |
+| 自訂樣式 | `docs/stylesheets/extra.css`（Example 收合區塊改素色、Mermaid 箭頭頭顏色） |
+| 自訂 JS | `docs/javascripts/mermaid-arrowhead.js`（Mermaid 在 closed shadow root 裡，CSS 進不去，靠它塞 stylesheet；深色模式箭頭頭變白） |
 | Python 套件 | `requirements.txt`，裝在 `.venv/`（不進 git） |
 | 服務檔 | `deploy/notes.service` → 安裝到 `~/.config/systemd/user/` |
 | 畫圖工具 | `tools/`（Playwright，`node_modules/` 不進 git） |

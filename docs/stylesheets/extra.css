@@ -12,3 +12,11 @@
 .md-typeset details.example > summary::after {
   color: var(--md-default-fg-color--light);
 }
+
+/* Mermaid 箭頭頭：深色模式改白色（搭配 javascripts/mermaid-arrowhead.js） */
+[data-md-color-scheme="default"] {
+  --notes-arrowhead-color: var(--md-mermaid-edge-color);
+}
+[data-md-color-scheme="slate"] {
+  --notes-arrowhead-color: #fff;
+}

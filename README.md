@@ -7,7 +7,7 @@
 ## 目前有的筆記
 
 - C/C++ → Build → [Compilation 流程](docs/c-cpp/build/compilation-process.md)、[Makefile](docs/c-cpp/build/makefile.md)
-- Network → TLS → [Cert](docs/network/tls/cert.md)
+- Network → Linux → [RX Path](docs/network/linux/fundamental.md)、[TX Path](docs/network/linux/tx-path.md)；TLS → [Cert](docs/network/tls/cert.md)；VPN → [Hole Punch](docs/network/vpn/hole-punch.md)
 
 ## 結構
 
@@ -26,6 +26,7 @@ notes/
 └── docs/
     ├── index.md           ← 首頁
     ├── stylesheets/extra.css
+    ├── javascripts/mermaid-arrowhead.js  ← 深色模式 Mermaid 箭頭頭改白色
     ├── c-cpp/build/
     │   ├── compilation-process.md
     │   ├── makefile.md
@@ -33,8 +34,9 @@ notes/
     │       ├── compile-pipeline.src.html  ← 圖的原始檔（只改這個）
     │       ├── compile-pipeline.png       ← 淺色版
     │       └── compile-pipeline-dark.png  ← 深色版
-    └── network/tls/
-        └── cert.md                ← 圖用 Mermaid，直接寫在 Markdown 裡
+    └── network/
+        ├── tls/cert.md            ← 圖用 Mermaid，直接寫在 Markdown 裡
+        └── vpn/hole-punch.md
 ```
 
 ## 本機跑起來
